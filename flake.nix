@@ -4,7 +4,11 @@
     inputs = {
         nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
         silentSDDM = {
-            url = "path:./SilentSDDM";
+            url = "github:uiriansan/SilentSDDM";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+        ilya-fedin = {
+            url = "github:ilya-fedin/nur-repository";
             inputs.nixpkgs.follows = "nixpkgs";
         };
     };

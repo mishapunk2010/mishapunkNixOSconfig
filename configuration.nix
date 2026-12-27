@@ -9,6 +9,7 @@
         [ # Include the results of the hardware scan.
             ./hardware-configuration.nix
             inputs.silentSDDM.nixosModules.default
+            inputs.ilya-fedin.nixosModules.qt6ct
         ];
 
     # Bootloader (systemd-boot)
@@ -247,8 +248,8 @@
     # qt themes, cursos, etc
     qt = {
         enable = true;
-        platformTheme = "kde";
-        style = "breeze";
+        platformTheme = "qt5ct";
+        # style = "breeze";
     };
 
     # electon/chromium apps support
@@ -313,9 +314,18 @@
         kdePackages.kio-admin
         kdePackages.kio-extras
         kdePackages.kio-fuse
-        #(papirus-icon-theme.override { color = "violet"; })
+        kdePackages.breeze
+        kdePackages.breeze-icons
+        kdePackages.qtsvg
+        kdePackages.kio-extras
+        (writeShellScriptBin "fast-konsole" '' 
+            if busctl --user list | grep -q "org.kde.kosnole"; then
+                busctl --user call org.kde.konsole /kosnole/MainWindow_1 org.kde.KMainWindow activateAction s "new-window" >/dev/null
+            else
+                exec konsole
+            fi
+        '') 
         libsForQt5.qtmultimedia
-        gnome-themes-extra
         adwaita-icon-theme
         dconf
         playerctl
@@ -324,7 +334,6 @@
         swaybg
         mako
         tmux
-        foot
         htop
         vanilla-dmz
         papirus-icon-theme
