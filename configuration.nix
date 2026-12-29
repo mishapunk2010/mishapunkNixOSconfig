@@ -141,8 +141,8 @@
     programs.xwayland.enable = true;
 
     # kde
-    # services.desktopManager.plasma6.enable = true;
-    # services.displayManager.defaultSession = "plasma";
+    services.desktopManager.plasma6.enable = true;
+    services.displayManager.defaultSession = "plasma";
 
     # portals
     xdg.portal = {
@@ -189,11 +189,6 @@
         isNormalUser = true;
         description = "mishapunk";
         extraGroups = [ "networkmanager" "uinput" "input" "wheel" "libvirtd" ];
-        packages = with pkgs; [
-            kdePackages.kate
-            kdePackages.kalk
-            #  thunderbird
-        ];
     };
     hardware.uinput.enable = true;
     hardware.steam-hardware.enable = true;
@@ -252,104 +247,25 @@
         # style = "breeze";
     };
 
-    # electon/chromium apps support
-    environment.sessionVariables.NIXOS_OZONE_WL = "1";
-
-    # cursor
-    environment.sessionVariables = {
-        XCURSOR_THEME = "Vanilla-DMZ";
-        XCURSOR_SIZE = "15";
-    };
-
-    # firefox
-    programs.firefox.enable = true;
-
     # Allow unfree packages
     nixpkgs.config.allowUnfree = true;
 
     # List packages installed in system profile. To search, run:
     # $ nix search wget
     environment.systemPackages = with pkgs; [
-        wget
-        ayugram-desktop
-        zed-editor
-        vscode
-        codeblocks
-        git
-        vlc
-        fastfetch
-        cmatrix
-        cava
-        peaclock
-        lavat
-        sl
-        unar
-        krita
-        chromium
-        discord
-        gamescope
-        qbittorrent
-        python3
-        gcc
-        gdb
-        gnumake
-        clang-tools
-        cmake
-        nil
-        nixd
-        qemu
-        OVMF
         ntfs3g
-        man-pages
-        man-pages-posix
-        kdePackages.dolphin
-        kdePackages.dolphin-plugins
-        kdePackages.ark
-        kdePackages.kate
-        kdePackages.kalk
-        kdePackages.okular
-        kdePackages.qtmultimedia
-        kdePackages.gwenview
-        kdePackages.konsole
-        kdePackages.kio-admin
-        kdePackages.kio-extras
-        kdePackages.kio-fuse
-        kdePackages.breeze
-        kdePackages.breeze-icons
-        kdePackages.qtsvg
-        kdePackages.kio-extras
-        (writeShellScriptBin "fast-konsole" '' 
-            if busctl --user list | grep -q "org.kde.kosnole"; then
-                busctl --user call org.kde.konsole /kosnole/MainWindow_1 org.kde.KMainWindow activateAction s "new-window" >/dev/null
-            else
-                exec konsole
-            fi
-        '') 
-        libsForQt5.qtmultimedia
-        adwaita-icon-theme
-        dconf
-        playerctl
-        xwayland-satellite
-        fuzzel
-        swaybg
-        mako
+        qemu
+        OVMF 
+        gamescope 
+        wget
+        git
+        unar
         tmux
         htop
-        vanilla-dmz
-        papirus-icon-theme
-        adwaita-icon-theme
-        pavucontrol
-        brightnessctl
-        wlogout
-        waypaper
-        libreoffice-qt
-        hunspell
-        hunspellDicts.en_US
-        hunspellDicts.ru_RU
-        protontricks
-        starship
-        fzf
-        zoxide
+        man-pages
+        man-pages-posix
+        nix-ld
+        nil
     ];
     services.udev.packages = [ pkgs.libmtp ];
     programs.nix-ld.enable = true; # its important for vscode bins can run (like cpptools/codelldb)
@@ -367,20 +283,6 @@
             monospace = [ "JetBrainsMono Nerd Font" ];
         };
     };
-
-    # dconf
-    programs.dconf.enable = true;
-    programs.dconf.profiles.user.databases = [
-        {
-            settings = {
-                "org/gnome/desktop/interface" = {
-                    color-scheme = "prefer-dark";
-                    gtk-theme = "Adwaita-dark";
-                    icon-theme = "Adwaita";
-                };
-            };
-        }
-    ];
 
     # neovim
     programs.neovim = {

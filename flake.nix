@@ -1,8 +1,12 @@
 {
-    description = "A very basic flake";
+    description = "A very basic flake with homemanager";
 
     inputs = {
         nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
+        home-manager = {
+            url = "github:nix-community/home-manager";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
         silentSDDM = {
             url = "github:uiriansan/SilentSDDM";
             inputs.nixpkgs.follows = "nixpkgs";
@@ -12,12 +16,25 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
     };
-    outputs = { self, nixpkgs, ... }@inputs: {
-        nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+
+    outputs = { self, nixpkgs, home-manager, ... }@inputs:
+        let
             system = "x86_64-linux";
-            specialArgs = { inherit inputs; };
-            modules = [ ./configuration.nix ];
+            pkgs = import nixpkgs {
+                inherit system;
+                config.allowUnfree = true;
+            };
+        in {
+            nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+                inherit system;
+                specialArgs = { inherit inputs; };
+                modules = [ ./configuration.nix ];
+            };
+
+            homeConfigurations."mishapunk" = home-manager.lib.homeManagerConfiguration {
+                inherit pkgs;
+                modules = [ ./home.nix ];
+            };
         };
-    };
 }
 
