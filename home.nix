@@ -10,7 +10,7 @@
     home.sessionVariables = {
         NIXOS_OZONE_WL = "1";
         XCURSOR_THEME = "Vanilla-DMZ";
-        XCURSOR_SIZE = "15";
+        XCURSOR_SIZE = "12";
         EDITOR = "nvim";
     };
 
@@ -24,7 +24,8 @@
 
     programs.starship.enable = true;
     programs.zoxide.enable = true;
-    
+   
+    nixpkgs.config.allowUnfree = true;
     home.packages = with pkgs; [
         zed-editor
         vscode

@@ -104,7 +104,6 @@
     };
 
     # ntfs filesystem support
-    #environment.systemPackages = [ pkgs.ntfs3g ];
     boot.supportedFilesystems = [ "ntfs" ];
 
     # Set your time zone.
@@ -141,8 +140,8 @@
     programs.xwayland.enable = true;
 
     # kde
-    services.desktopManager.plasma6.enable = true;
-    services.displayManager.defaultSession = "plasma";
+    #services.desktopManager.plasma6.enable = true;
+    #services.displayManager.defaultSession = "plasma";
 
     # portals
     xdg.portal = {
@@ -253,6 +252,12 @@
     # List packages installed in system profile. To search, run:
     # $ nix search wget
     environment.systemPackages = with pkgs; [
+        gcc
+        gdb
+        gnumake
+        cmake
+        clang
+        clang-tools
         ntfs3g
         qemu
         OVMF 
@@ -266,6 +271,7 @@
         man-pages-posix
         nix-ld
         nil
+        zoxide
     ];
     services.udev.packages = [ pkgs.libmtp ];
     programs.nix-ld.enable = true; # its important for vscode bins can run (like cpptools/codelldb)
